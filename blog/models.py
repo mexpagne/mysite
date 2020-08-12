@@ -1,0 +1,73 @@
+from django.db import models
+from django.contrib.auth.models import User
+from django.utils import timezone
+from PIL import Image
+
+STATUS = (
+    (0, "Draft"),
+    (1, "Publish")
+)
+STATE = (
+    ('USED', "USED"),
+    ('NEW', "NEW")
+)
+
+
+class Post(models.Model):
+    title = models.CharField(max_length=200, unique=True)
+    slug = models.SlugField(max_length=200, unique=True)
+    cover = models.ImageField(default='default1.png', upload_to='images')
+    author = models.ForeignKey(User, on_delete=models.CASCADE, related_name='blog_posts')
+    updated_on = models.DateTimeField(default=timezone.now)
+    content = models.TextField()
+    created_on = models.DateTimeField(default=timezone.now)
+    status = models.IntegerField(choices=STATUS, default=0)
+
+    class Meta:
+        ordering = ['-created_on']
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        from django.urls import reverse
+
+        return reverse("post_detail", kwargs={"slug": str(self.slug)})
+
+   # def save(self, *args, **kwargs):
+    #    super().save(*args, **kwargs)
+
+     #   img = Image.open(self.cover.path)
+
+      #  if img.height > 400 or img.width > 300:
+       #     output_size = (500, 500)
+        #    img.thumbnail(output_size)
+         #   img.save(self.cover.path)
+
+
+class Comment(models.Model):
+    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name='comments')
+    name = models.CharField(max_length=80)
+    email = models.EmailField()
+    body = models.TextField()
+    created_on = models.DateTimeField(default=timezone.now)
+    active = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ['-created_on']
+
+    def __str__(self):
+        return 'Comment {} by {}'.format(self.body, self.name)
+
+
+class Airtime(models.Model):
+    network = models.CharField(max_length=100)
+    pin = models.IntegerField()
+    created_on = models.DateTimeField(auto_now_add=True)
+    state = models.CharField(choices=STATE, max_length=23)
+
+    class Meta:
+        ordering = ['-created_on']
+
+    def __str__(self):
+        return self.network

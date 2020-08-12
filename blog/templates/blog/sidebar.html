@@ -1,0 +1,16 @@
+{% block sidebar %}
+      <div class="container float-right">
+        <!-- Side Widget -->
+        <div class="card my-4">
+          <h5 class="card-header">Airtime zone</h5>
+            {% for airtime in airtime_list %}
+              <div class="card-body">
+                <p>Network: {{ airtime.network }}</p>
+                <p>Pin: {{ airtime.pin }}</p>
+                <p class="text-muted">{{ airtime.created_on }}</p>
+                <p>State: {{ airtime.state }}</p>
+              </div>
+            {% endfor %}
+        </div>
+      </div>
+{% endblock sidebar %}
