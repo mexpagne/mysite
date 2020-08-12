@@ -22,7 +22,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECRET_KEY = '9wa9q!gb^0mf1iwgu(==l&$r+xn67i-)bp$z2dj9bjuk(ovvvj'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['*', '0a44aba49628.ngrok.io', '127.0.0.1',]
 
