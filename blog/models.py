@@ -34,24 +34,29 @@ class Post(models.Model):
 
         return reverse("post_detail", kwargs={"slug": str(self.slug)})
 
-   # def save(self, *args, **kwargs):
-    #    super().save(*args, **kwargs)
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
 
-     #   img = Image.open(self.cover.path)
+        img = Image.open(self.cover.path)
 
-      #  if img.height > 400 or img.width > 300:
-       #     output_size = (500, 500)
-        #    img.thumbnail(output_size)
-         #   img.save(self.cover.path)
+        if img.height > 400 or img.width > 300:
+            output_size = (400, 400)
+            img.thumbnail(output_size)
+            img.save(self.cover.path)
 
 
 class Comment(models.Model):
-    post = models.ForeignKey(Post, on_delete=models.CASCADE, related_name='comments')
+    post = models.ForeignKey('blog.post', on_delete=models.CASCADE, related_name='comments')
     name = models.CharField(max_length=80)
     email = models.EmailField()
     body = models.TextField()
     created_on = models.DateTimeField(default=timezone.now)
-    active = models.BooleanField(default=False)
+    approved_comment = models.BooleanField(default=False)
+
+
+    def approve(self):
+        self.approved_comment = True
+        self.save()
 
     class Meta:
         ordering = ['-created_on']

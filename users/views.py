@@ -48,11 +48,11 @@ class FemaleUserList(LoginRequiredMixin, generic.ListView):
     queryset = Profile.objects.filter(gender='Female').order_by('-age')
     template_name = 'users/female_user_profiles.html'
     context_object_name = 'female_users'
-    paginate_by = 5
+    paginate_by = 10
 
 
 class MaleUserList(LoginRequiredMixin, generic.ListView):
     queryset = Profile.objects.filter(gender='Male').order_by('-age')
     template_name = 'users/male_user_profiles.html'
     context_object_name = 'male_users'
-    paginate_by = 5
+    paginate_by = 8

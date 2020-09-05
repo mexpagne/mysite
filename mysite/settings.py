@@ -22,9 +22,9 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SECRET_KEY = '9wa9q!gb^0mf1iwgu(==l&$r+xn67i-)bp$z2dj9bjuk(ovvvj'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
-ALLOWED_HOSTS = ['*', '0a44aba49628.ngrok.io', '127.0.0.1',]
+ALLOWED_HOSTS = ['*', '0a44aba49628.ngrok.io', '127.0.0.1', ]
 
 TEMPLATE_URL = 'templates'
 TEMPLATE_ROOT = os.path.join(BASE_DIR, 'templates')
@@ -49,7 +49,7 @@ INSTALLED_APPS = [
     'pinax.templates',
     'django.contrib.sitemaps',
     'django.contrib.sites',
-    'storages',
+ #   'storages',
 ]
 SITE_ID = 1
 MIDDLEWARE = [
@@ -87,14 +87,14 @@ WSGI_APPLICATION = 'mysite.wsgi.application'
 # https://docs.djangoproject.com/en/3.0/ref/settings/#databases
 
 DATABASES = {
-  'default':{
-      'ENGINE': 'django.db.backends.mysql',
-      'NAME': 'userdb',
-      'USER': 'root',
-      'PASSWORD': 'Gnomic_guy7',
-      'HOST': '127.0.0.1',
-      'PORT': '3360',
-  }
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'userdb',
+        'USER': 'root',
+        'PASSWORD': 'Gnomic_guy7',
+        'HOST': '127.0.0.1',
+        'PORT': '3360',
+    }
 }
 
 # DATABASES = {
@@ -155,18 +155,19 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_HOST_USER = os.environ.get('EMAIL')
-EMAIL_HOST_PASSWORD =os.environ.get('EMAIL_PASSWORD')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_PASSWORD')
 
 POSTMAN_AUTO_MODERATE_AS = True
 POSTMAN_DISALLOW_ANONYMOUS = True
 POSTMAN_ALLOW_MULTIRECIPIENTS = False
 
-AWS_ACCESS_KEY_ID = os.environ.get('AWS_ACCESS_KEY_ID')
-AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY')
-AWS_STORAGE_BUCKET_NAME = os.environ.get('AWS_STORAGE_BUCKET_NAME')
+ #   AWS_ACCESS_KEY_ID = os.environ.get('AWS_ACCESS_KEY_ID')
+  #  AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY')
+    # AWS_STORAGE_BUCKET_NAME = os.environ.get('AWS_STORAGE_BUCKET_NAME')
+   # AWS_STORAGE_BUCKET_NAME = 'campuspal-file'
 
-AWS_S3_FILE_OVERWRITE = False
-AWS_DEFAULT_ACL = None
+#    AWS_S3_FILE_OVERWRITE = False
+ #   AWS_DEFAULT_ACL = None
 
-DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
-STATICFILES_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+  #  DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+# STATICFILES_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'

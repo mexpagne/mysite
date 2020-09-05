@@ -1,0 +1,11 @@
+{% extends 'blog/base.html' %}
+
+{% load crispy_forms_tags %}
+{% block content %}
+   <h1>New comment</h1>
+   <form method="POST" class="post-form">{% csrf_token %}
+       {{ comment_form|crispy }}
+
+        <button type="submit" class="btn btn-primary btn-lg">Comment</button>
+   </form>
+{% endblock content %}
