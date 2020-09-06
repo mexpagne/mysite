@@ -1,14 +1,14 @@
 {% extends 'blog/base.html' %}
 {% load postman_tags %}
 {% block content %}
-  <div class="container-fluid" style="border:1px solid #fd7e14;">
-      <div class="py-5 text-center">
+ <div class="container-fluid" style="border:1px solid #fd7e14;">
+    <div class="py-5 text-center">
         {% for profile in male_users %}
-          <div class="card" style="width:600px">
-              <div class="card-img-top"><img class="rounded-circle" src="{{ user.profile.avatar.url }}" alt="{{ user.username }}" width="300px"></div>
+            <div class="card" style="width:600px">
+                <div class="card-img-top"><img class="rounded-circle" src="{{ user.profile.avatar.url }}" alt="{{ user.username }}" width="300px"></div>
               <hr>
-              <h3>{{ user.username }}</h3>
-             <div class="card-body">
+               <h3>{{ user.username }}</h3>
+                <div class="card-body">
                   <p class="lead">
                     <div class="media-body">
                          <div class="card-text">BIO: {{ user.profile.bio }}</div>
@@ -30,8 +30,6 @@
                   </p>
              </div>
           </div>
-          <hr>
-          <hr>
         {% endfor %}
 
         {% if is_paginated %}
@@ -53,6 +51,6 @@
               <a class="btn btn-outline-info mb-4" href="?page={{ page_obj.paginator.num_pages }}">Last</a>
             {% endif %}
         {% endif %}
-      </div>
-  </div>
+    </div>
+ </div>
 {% endblock content %}
