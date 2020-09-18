@@ -30,7 +30,7 @@ LEVEL = (
 
 class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
-    avatar = models.ImageField(default='default2.png', upload_to='profile_pics/')
+    avatar = models.ImageField(default='default2.PNG', upload_to='profile_pics/')
     age = models.IntegerField(default=18, validators=[MinValueValidator(18)])
     status = models.CharField(choices=CONDITION, default='Single', max_length=20)
     gender = models.CharField(choices=GENDER, default='Male', max_length=10)

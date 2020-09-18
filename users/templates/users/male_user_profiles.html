@@ -1,36 +1,36 @@
 {% extends 'blog/base.html' %}
 {% load postman_tags %}
 {% block content %}
- <div class="container-fluid" style="border:1px solid #fd7e14;">
+  <div class="container-fluid" style="border:1px solid #fd7e14;">
     <div class="py-5 text-center">
-        {% for profile in male_users %}
+       {% for profile in male_users %}
             <div class="card" style="width:600px">
-                <div class="card-img-top"><img class="rounded-circle" src="{{ user.profile.avatar.url }}" alt="{{ user.username }}" width="300px"></div>
+                <div class="card-img-top"><img class="rounded-circle" src="{{ profile.avatar.url }}" alt="{{ profile.username }}" width="300px"></div>
               <hr>
-               <h3>{{ user.username }}</h3>
+               <h3>{{ profile.username }}</h3>
                 <div class="card-body">
                   <p class="lead">
                     <div class="media-body">
-                         <div class="card-text">BIO: {{ user.profile.bio }}</div>
-                         <p>Age : {{ user.profile.age }}</p>
+                         <div class="card-text">BIO: {{ profile.bio }}</div>
+                         <p>Age : {{ profile.age }}</p>
                          <hr>
-                         <p>Gender : {{ user.profile.gender }}</p>
+                         <p>Gender : {{ profile.gender }}</p>
                          <hr>
-                         <p>Interested In : {{ user.profile.interested_in }}</p>
+                         <p>Interested In : {{ profile.interested_in }}</p>
                          <hr>
-                         <p>Studying : {{ user.profile.discipline }}</p>
+                         <p>Studying : {{ profile.discipline }}</p>
                          <hr>
-                         <p>At : {{ user.profile.campus }}</p>
+                         <p>At : {{ profile.campus }}</p>
                          <hr>
-                         <p>Relationship Status : {{ user.profile.status }}</p>
+                         <p>Relationship Status : {{ profile.status }}</p>
                          <hr>
-                         <p>Enjoys : {{ user.profile.hobbies }}</p>
+                         <p>Enjoys : {{ profile.hobbies }}</p>
                     </div>
                     <a class="btn btn-default" href="{% url 'postman:write' %}"><i class="fa fa-envelope"></i>Start Chat with {{ user.username }}</a>
                   </p>
              </div>
           </div>
-        {% endfor %}
+       {% endfor %}
 
         {% if is_paginated %}
             {% if page_obj.has_previous %}
@@ -52,5 +52,5 @@
             {% endif %}
         {% endif %}
     </div>
- </div>
+  </div>
 {% endblock content %}

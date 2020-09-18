@@ -44,15 +44,26 @@ def profile(request):
     return render(request, 'users/profile.html', context)
 
 
-class FemaleUserList(LoginRequiredMixin, generic.ListView):
-    queryset = Profile.objects.filter(gender='Female').order_by('-age')
-    template_name = 'users/female_user_profiles.html'
-    context_object_name = 'female_users'
+class UserList(LoginRequiredMixin, generic.ListView):
+    def get_queryset(self):
+        return Profile.objects.filter(gender=self.kwargs['gender']).order_by('-age')
+
+    template_name = 'users/user_profiles.html'
+    context_object_name = 'selected_users'
     paginate_by = 6
+
+
+"""
+class FemaleUserList(LoginRequiredMixin, generic.ListView):
+      queryset = Profile.objects.filter(gender=‘Female’).order_by(’-age’)
+      template_name = ‘users/female_user_profiles.html’
+      context_object_name = ‘female_users’
+      paginate_by = 6
 
 
 class MaleUserList(LoginRequiredMixin, generic.ListView):
-    queryset = Profile.objects.filter(gender='Male').order_by('-age')
-    template_name = 'users/male_user_profiles.html'
-    context_object_name = 'male_users'
-    paginate_by = 6
+      queryset = Profile.objects.filter(gender=‘Male’).order_by(’-age’)
+      template_name = ‘users/male_user_profiles.html’
+      context_object_name = ‘male_users’
+      paginate_by = 6
+"""
