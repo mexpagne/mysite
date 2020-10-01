@@ -34,6 +34,7 @@ TEMPLATE_ROOT = os.path.join(BASE_DIR, 'templates')
 INSTALLED_APPS = [
     'blog.apps.BlogConfig',
     'users.apps.UsersConfig',
+ #   'chat.apps.ChatConfig',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',

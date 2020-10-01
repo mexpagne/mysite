@@ -46,6 +46,7 @@ urlpatterns = [
          name='password_reset_complete'),
     path('messages/', include('postman.urls', namespace='postman')),
     path('', include('blog.urls')),
+    path('chat/', include('chat.urls', namespace='chat')),
     re_path("sitemaps.xml", sitemap, {"sitemaps": sitemaps}, name="sitemap"),
 ]
 

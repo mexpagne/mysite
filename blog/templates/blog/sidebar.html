@@ -1,16 +1,34 @@
-{% block sidebar %}
+{% extends 'blog/base.html' %}
+{% load static %}
+{% block content %}
+<style>
+  .chip {
+  display: inline-block;
+  padding: 0 25px;
+  height: 50px;
+  font-size: 16px;
+  line-height: 50px;
+  border-radius: 25px;
+  background-color: #17a2b8;
+}
+</style>
       <div class="container float-right">
         <!-- Side Widget -->
         <div class="card my-4">
           <h5 class="card-header">Airtime zone</h5>
-            {% for airtime in airtime_list %}
-              <div class="card-body">
-                <p>Network: {{ airtime.network }}</p>
-                <p>Pin: {{ airtime.pin }}</p>
-                <p class="text-muted">{{ airtime.created_on }}</p>
-                <p>State: {{ airtime.state }}</p>
-              </div>
+            {% for object in airtime_list %}
+             <div class="card">
+                <div class="container-fluid">
+                  <div class="chip">
+                    <p>Network: {{ object.network }} ~~~~>
+                       Pin: {{ object.pin }}
+                    <div class="text-muted"> posted on: {{ object.created_on }}</div>
+                       State: {{ object.state }}
+                    </p>
+                  </div>
+                </div>
+             </div>
             {% endfor %}
         </div>
       </div>
-{% endblock sidebar %}
+{% endblock content %}

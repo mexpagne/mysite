@@ -16,6 +16,7 @@
         <link rel="icon" type="image/png" sizes="32x32" href="{% static 'blog/favicon-32x32.png' %}">
         <link rel="icon" type="image/png" sizes="16x16" href="{% static 'blog/favicon-16x16.png' %}">
         <link rel="manifest" href="{% static 'blog/site.webmanifest' %}">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/js/all.min.js" crossorigin="anonymous"></script>
     </head>
     <body class="sb-nav-fixed">
@@ -81,21 +82,23 @@
                 </nav>
             </div>
             <div id="layoutSidenav_content">
-                <ol class="breadcrumb mb-4">
-                            <li class="breadcrumb-item active">Welcome To Our Site</li>
-                        </ol>
-                <main>
-                    <div class="container ml-2">
-                        {% if messages %}
-                          {% for message in messages %}
-                            <div class="alert alert-{{ message.tags }}">
-                               {{ message }}
-                            </div>
-                          {% endfor %}
-                        {% endif %}
-                        {% block content %}{% endblock content %}
-                    </div>
-                </main>
+                <div class="container-fluid" style="border:3px solid #fd7e14;">
+                    <ol class="breadcrumb mb-4">
+                                <li class="breadcrumb-item active">Welcome To Our Site</li>
+                            </ol>
+                    <main>
+                        <div class="container ml-2">
+                            {% if messages %}
+                              {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }}">
+                                   {{ message }}
+                                </div>
+                              {% endfor %}
+                            {% endif %}
+                            {% block content %}{% endblock content %}
+                        </div>
+                    </main>
+                </div>
                 <footer class="py-4 bg-light mt-auto">
                     <div class="container-fluid">
                         <div class="d-flex align-items-center justify-content-between small">

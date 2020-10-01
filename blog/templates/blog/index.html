@@ -1,12 +1,50 @@
 {% extends 'blog/base.html' %}
 {% load static %}
 {% block content %}
+ <style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&display=swap');
+
+  .h1 {
+    font-family: 'PT Serif', serif;
+    font-size: 2.55rem;
+    line-height: 2.6rem;
+    letter-spacing: -0.063px;
+  }
+
+  h2 {
+    font-family: 'PT Serif', serif;
+    font-size: 1.9rem;
+    line-height: 2.6rem;
+    letter-spacing: -0.063px;
+    font-weight: 700;
+    padding-top: 48px;
+  }
+
+  p {
+    font-family: 'PT Serif', serif;
+    line-height: 2rem;
+    font-size: 1.3rem
+  }
+
+  .avatar_single {
+    height: 48px;
+    width: 48px;
+    background-color: #000;
+    border-radius: 50%;
+    display: inline-block;
+
+  }
+
+  .smaller {
+    font-size: 0.8rem;
+  }
+</style>
 <div class="container-fluid"><img class="d-block mx-auto mb-4" src="{% static 'images/Screenshot_2020.png' %}" alt="Campuspal" width="100%" height="150"></div>
  <div class="container">
-    <div class="row">
      {% for post in posts %}
-        <!-- Post Content Column -->
-        <div class="col-lg-8">
+       <div class="card"> <!-- Post Content Column -->
+        <div class="col-lg-10">
           <!-- Title -->
           <h3 class="mt-4">{{ post.title }}</h3>
           <!-- Author -->
@@ -14,17 +52,12 @@
             by
             <h4><a href="#">{{ post.author }}</a></h4>
           </p>
-
           <hr>
-
           <!-- Date/Time -->
           <p>Posted on {{ post.created_on }}</p>
-
           <hr>
-
           <!-- Preview Image -->
           <img class="img-fluid rounded img-thumbnail" src="{{ post.cover.url }}" alt="{{ post.title }}">
-
           <hr>
           <!-- Post Content -->
           <blockquote class="blockquote">
@@ -34,11 +67,14 @@
           </blockquote>
           <hr>
         </div>
+       </div>
      {% endfor %}
-    </div>
     <!-- /.row -->
-   {% block sidebar %}{% include 'blog/sidebar.html' %}{% endblock sidebar %}
-
+     <br/>
+     <div>
+       <a href="{% url 'airtime' %}"><button class="btn btn-secondary btn-lg">Get Free Airtime</button></a>
+     </div>
+     <br/>
      {% if is_paginated %}
         {% if page_obj.has_previous %}
           <a class="btn btn-outline-info mb-4" href="?page=1">First</a>
