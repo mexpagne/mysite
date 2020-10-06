@@ -63,7 +63,7 @@ def add_comment_to_post(request, slug):
         'comment_form': comment_form})
 
 
-class AirtimeListView(generic.ListView):
+class AirtimeListView(LoginRequiredMixin, generic.ListView):
     queryset = Airtime.objects.order_by('-created_on')
     template_name = 'blog/sidebar.html'
     context_object_name = 'airtime_list'

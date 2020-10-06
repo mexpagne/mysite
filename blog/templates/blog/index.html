@@ -40,21 +40,39 @@
     font-size: 0.8rem;
   }
 </style>
-<div class="container-fluid"><img class="d-block mx-auto mb-4" src="{% static 'images/Screenshot_2020.png' %}" alt="Campuspal" width="100%" height="150"></div>
+<div class="container-fluid"><img class="d-block mx-auto mb-4" src="{% static 'images/Screenshot_2020.png' %}" alt="Campuspal" width="100%" height="150">
+    {% for post in posts %}
+    {% if post.pinned is True %}
+      <div class="jumbotron p-3 text-black rounded bg-grey">
+        <div class="col-md-12 px-0">
+          <h1 class="display-4 font-italic">{{ post.title }}
+              <span>
+                  <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-geo-fill" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                     <path fill-rule="evenodd" d="M4 4a4 4 0 1 1 4.5 3.969V13.5a.5.5 0 0 1-1 0V7.97A4 4 0 0 1 4 3.999zm2.493 8.574a.5.5 0 0 1-.411.575c-.712.118-1.28.295-1.655.493a1.319 1.319 0 0 0-.37.265.301.301 0 0 0-.057.09V14l.002.008a.147.147 0 0 0 .016.033.617.617 0 0 0 .145.15c.165.13.435.27.813.395.751.25 1.82.414 3.024.414s2.273-.163 3.024-.414c.378-.126.648-.265.813-.395a.619.619 0 0 0 .146-.15.148.148 0 0 0 .015-.033L12 14v-.004a.301.301 0 0 0-.057-.09 1.318 1.318 0 0 0-.37-.264c-.376-.198-.943-.375-1.655-.493a.5.5 0 1 1 .164-.986c.77.127 1.452.328 1.957.594C12.5 13 13 13.4 13 14c0 .426-.26.752-.544.977-.29.228-.68.413-1.116.558-.878.293-2.059.465-3.34.465-1.281 0-2.462-.172-3.34-.465-.436-.145-.826-.33-1.116-.558C3.26 14.752 3 14.426 3 14c0-.599.5-1 .961-1.243.505-.266 1.187-.467 1.957-.594a.5.5 0 0 1 .575.411z"/>
+                  </svg>
+              </span>
+          </h1>
+          <aside><img class="img-fluid rounded img-thumbnail" src="{{ post.cover.url }}" alt="{{ post.title }}"></aside>
+          <p class="text-blue">By: <span class="text-red">Campuspal Administration</span></p>
+          <p class="lead my-3 font-weight-bold">{{ post.content|slice:":300" }}</p>
+          <p class="lead mb-0"><a href="{% url 'post_detail' post.slug %}" class="text-blue font-weight-bold">Continue reading...</a></p>
+        </div>
+      </div>
+  {% endif %}
+  {% endfor %}
+</div>
  <div class="container">
      {% for post in posts %}
+     {% if post.pinned is False %}
        <div class="card"> <!-- Post Content Column -->
-        <div class="col-lg-10">
-          <!-- Title -->
+        <div class="col-lg-10"><!-- Title -->
           <h3 class="mt-4">{{ post.title }}</h3>
-          <!-- Author -->
-          <p class="lead">
+            <p class="lead"><!-- Author -->
             by
             <h4><a href="#">{{ post.author }}</a></h4>
           </p>
           <hr>
-          <!-- Date/Time -->
-          <p>Posted on {{ post.created_on }}</p>
+          <p>Posted on {{ post.created_on }}</p><!-- Date/Time -->
           <hr>
           <!-- Preview Image -->
           <img class="img-fluid rounded img-thumbnail" src="{{ post.cover.url }}" alt="{{ post.title }}">
@@ -62,12 +80,13 @@
           <!-- Post Content -->
           <blockquote class="blockquote">
             <p class="mb-0">{{ post.content|slice:":200" }}</p>
-              <cite title="Source Title">Click on The Button Below</cite>
+              <cite title="Source Title">Click on The Button To</cite>
             <a href="{% url 'post_detail' post.slug %}" class="btn btn-primary">Read More &rarr;</a>
           </blockquote>
           <hr>
         </div>
        </div>
+     {% endif %}
      {% endfor %}
     <!-- /.row -->
      <br/>
@@ -95,6 +114,9 @@
         {% endif %}
 
      {% endif %}
-     <div><a class="btn btn-default" href="{% url 'postman:write' %}"><i class="fa fa-envelope"></i>Write To Admin</a></div>
+     <div><a class="btn btn-default" href="{% url 'postman:write' %}"><svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-cursor-fill" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+       <path fill-rule="evenodd" d="M14.082 2.182a.5.5 0 0 1 .103.557L8.528 15.467a.5.5 0 0 1-.917-.007L5.57 10.694.803 8.652a.5.5 0 0 1-.006-.916l12.728-5.657a.5.5 0 0 1 .556.103z"/>
+        </svg>  Write To Admin</a>
+     </div>
   </div>
 {% endblock content %}

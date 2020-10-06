@@ -42,75 +42,86 @@
   }
 </style>
    <div class="container-fluid" style="border:1px solid #fd7e14;">
-        <div class="container">
-                  <!-- Post Content Column -->
-                  <div class="col-lg-8">
-                    <!-- Title -->
-                    <h3 class="mt-3">{% block title %}{{ object.title }}{% endblock title %}</h3>
-                    <!-- Author -->
-                    <p class="lead">
-                      by
-                          <div class="d-flex">
-                             <div><img class="avatar_single" src="{{ post.author.profile.avatar.url }}"></div>
+       <div class="jumbotron p-2 text-black rounded bg-light">
+            <div class="container">
+                      <!-- Post Content Column -->
+                      <div class="col-lg-12">
+                        <!-- Title -->
+                        <h3 class="mt-3">{% block title %}{{ object.title }}{% endblock title %}</h3>
+                        <!-- Author -->
+                        <p class="lead">
+                          by
+                              <div class="d-flex">
+                                 <div><img class="avatar_single" src="{{ post.author.profile.avatar.url }}"></div>
+                              </div>
+                          <a href="#">{{ object.author }}</a>
+                        </p>
+                        <hr>
+                        <!-- Date/Time -->
+                        <p>Posted on {{ object.created_on }}</p>
+                        <hr>
+                        <div class="d-flex">
+                              {% if request.user.is_authenticated %}
+                                <div class="pr-2">
+                                  <span class="" id="like_count">{{object.like_count}}</span> Like{{ object.like_count|pluralize }}
+                                  <button class="btn btn-link text-dark p-0 border-0 btn-outline-light" id="like-button" value="{{post.id}}">
+                                    <svg width="1.5em" height="1.5em" viewBox="0 0 16 16" class="bi bi-heart" fill="currentColor"
+                                      xmlns="http://www.w3.org/2000/svg">
+                                      <path fill-rule="evenodd"
+                                        d="M8 2.748l-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z" />
+                                    </svg>
+                                  </button>
+                                </div>
+                              {% else %}
+                                <div class="pr-2">
+                                  <span class="" id="like_count">{{object.like_count}}</span> Like{{ object.like_count|pluralize }}
+                                  <a href="{% url 'register' %}" class="btn btn-link text-dark p-0 border-0 btn-outline-light"
+                                    value="{{post.id}}">
+                                    <svg width="1.5em" height="1.5em" viewBox="0 0 16 16" class="bi bi-heart" fill="currentColor"
+                                      xmlns="http://www.w3.org/2000/svg">
+                                      <path fill-rule="evenodd"
+                                        d="M8 2.748l-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z" />
+                                    </svg>
+                                  </a>
+                                </div>
+                              {% endif %}
                           </div>
-                      <a href="#">{{ object.author }}</a>
-                    </p>
-                    <hr>
-                    <!-- Date/Time -->
-                    <p>Posted on {{ object.created_on }}</p>
-                    <hr>
-                    <div class="d-flex">
-                          {% if request.user.is_authenticated %}
-                            <div class="pr-2">
-                              <span class="" id="like_count">{{object.like_count}}</span> Like{{ object.like_count|pluralize }}
-                              <button class="btn btn-link text-dark p-0 border-0 btn-outline-light" id="like-button" value="{{post.id}}">
-                                <svg width="1.5em" height="1.5em" viewBox="0 0 16 16" class="bi bi-heart" fill="currentColor"
-                                  xmlns="http://www.w3.org/2000/svg">
-                                  <path fill-rule="evenodd"
-                                    d="M8 2.748l-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z" />
-                                </svg>
-                              </button>
-                            </div>
-                          {% else %}
-                            <div class="pr-2">
-                              <span class="" id="like_count">{{object.like_count}}</span> Like{{ object.like_count|pluralize }}
-                              <a href="{% url 'register' %}" class="btn btn-link text-dark p-0 border-0 btn-outline-light"
-                                value="{{post.id}}">
-                                <svg width="1.5em" height="1.5em" viewBox="0 0 16 16" class="bi bi-heart" fill="currentColor"
-                                  xmlns="http://www.w3.org/2000/svg">
-                                  <path fill-rule="evenodd"
-                                    d="M8 2.748l-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z" />
-                                </svg>
-                              </a>
-                            </div>
-                          {% endif %}
-                      </div>
-                    <!-- Preview Image -->
-                    <img class="img-fluid rounded img-thumbnail" src="{{ object.cover.url }}" alt="{{ object.title }}">
-                    <hr>
-                    <!-- Post Content -->
-                      <p class="card-text">{{ object.content|safe }}</p>
-                      <hr>
-                     <div class="col-md-8 card mb-4 mt-3">
-                         <div class="card-body">
-                             <!-- comments -->
-                             <h2>{{ comments.count }} comments</h2>
-                             <a class="btn btn-default" href="{% url 'add_comment_to_post' slug=post.slug %}">Add comment</a>
-                             {% for comment in post.comments.all %}
-                                 <div class="comments" style="padding: 10px;">
-                                     <p class="font-weight-bold">
-                                         {{ comment.name }}
-                                         <span class="text-muted font-weight-normal">{{  comment.created_on }}</span>
-                                     </p>
-                                     {{ comment.body|linebreaks }}
-                                 </div>
-                             {% empty %}
-                                  <p>No comments here yet :(</p>
-                             {% endfor %}
+                        <!-- Preview Image -->
+                          <img class="img-fluid rounded img-thumbnail" src="{{ object.cover.url }}" alt="{{ object.title }}">
+                        <hr>
+                        <!-- Post Content -->
+                          <p class="card-text">{{ object.content|safe }}</p>
+                          <hr>
+                         <div class="col-md-8 card">
+                              <div class="container-fluid">
+                                 <h2>{{ comments.count }} comments</h2>
+                                 <a class="btn btn-secondary" href="{% url 'add_comment_to_post' slug=post.slug %}">Add comment</a>
+                                 {% for comment in post.comments.all %}
+                                     <div class="comments" style="padding: 10px;">
+                                         <p class="font-weight-bold">
+                                             {{ comment.name }}
+                                             <span class="text-muted font-weight-normal">{{  comment.created_on }}</span>
+                                         </p>
+                                         {{ comment.body|linebreaks }}
+                                     </div>
+                                     <hr>
+                                 {% empty %}
+                                      <p>No comments here yet !</p>
+
+                                 {% endfor %}
+                              </div>
                          </div>
-                     </div>
-                  </div>
-        </div>
+                         <div>
+                             {% with base_url="http://campuspal.pythonanywhere.com" %}
+                             <a href="https://www.facebook.com/sharer/sharer.php?u={{ base_url|urlencode }}{{ request.get_full_path|urlencode }}&t={{ object.title }}">Share on Facebook  <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-share-fill" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                               <path fill-rule="evenodd" d="M11 2.5a2.5 2.5 0 1 1 .603 1.628l-6.718 3.12a2.499 2.499 0 0 1 0 1.504l6.718 3.12a2.5 2.5 0 1 1-.488.876l-6.718-3.12a2.5 2.5 0 1 1 0-3.256l6.718-3.12A2.5 2.5 0 0 1 11 2.5z"/>
+                               </svg>
+                             </a>
+                             {% endwith %}
+                         </div>
+                      </div>
+            </div>
+       </div>
    </div>
     <script>
           $(document).on('click', '#like-button', function (e) {
@@ -136,3 +147,5 @@
           })
     </script>
  {% endblock content %}
+
+
