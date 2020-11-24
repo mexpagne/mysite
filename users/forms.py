@@ -12,10 +12,13 @@ class RegistrationForm(UserCreationForm):
     first_name = forms.CharField(max_length=30, required=False, help_text='Optional')
     last_name = forms.CharField(max_length=30, required=False, help_text='Optional')
     email = forms.EmailField(max_length=200, help_text='Enter a valid email address')
+    date_of_birth = forms.CharField(max_length=30, required=True, help_text='Enter in this format-> dd/mm/yyyy')
 
     class Meta:
         model = User
-        fields = ['first_name', 'last_name', 'username', 'email', 'password1', 'password2']
+        fields = ['first_name', 'last_name', 'username', 'email', 'date_of_birth', 'password1', 'password2']
+
+
 """
 class UserRegisterForm(UserCreationForm):
     email = forms.EmailField(max_length=200, help_text='Enter a valid email address')
@@ -25,12 +28,14 @@ class UserRegisterForm(UserCreationForm):
         fields = ['username', 'email', 'password1', 'password2']
 """
 
+
 class UserUpdateForm(forms.ModelForm):
     email = forms.EmailField()
+    date_of_birth = forms.CharField()
 
     class Meta:
         model = User
-        fields = ['username', 'email']
+        fields = ['username', 'email', 'date_of_birth']
 
 
 class ProfileUpdateForm(forms.ModelForm):

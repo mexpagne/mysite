@@ -2,6 +2,8 @@ from django.db import models
 from django.contrib.auth.models import User
 from django.utils import timezone
 from PIL import Image
+from django.db.models import Q
+
 
 STATUS = (
     (0, "Draft"),
@@ -11,6 +13,26 @@ STATE = (
     ('USED', "USED"),
     ('NEW', "NEW")
 )
+
+
+class PostQuerySet(models.QuerySet):
+    def search(self, query=None):
+        qs = self
+        if query is not None:
+            or_lookup = (Q(title__icontains=query) |
+                         Q(content__icontains=query) |
+                         Q(slug__icontains=query)
+                         )
+            qs = qs.filter(or_lookup).distinct() # distinct() is often necessary with Q
+        return qs
+
+
+class PostManager(models.Manager):
+    def get_queryset(self):
+        return PostQuerySet(self.model, using=self._db)
+
+    def search(self, query=None):
+        return self.get_queryset().search(query=query)
 
 
 class Post(models.Model):
@@ -25,6 +47,7 @@ class Post(models.Model):
     pinned = models.BooleanField(default=False)
     likes = models.ManyToManyField(User, related_name='likes', default=None, blank=True)
     like_count = models.BigIntegerField(default='0')
+    objects = PostManager()
 
     class Meta:
         ordering = ['-created_on']
@@ -42,9 +65,9 @@ class Post(models.Model):
     def get_absolute_url(self):
         from django.urls import reverse
 
-        return reverse('blog:post_detail', args=[self.slug])
+        return reverse('post_detail', args=[self.slug])
 
-    # return reverse("post_detail", kwargs={"slug": str(self.slug)})
+    # return reverse("post_detail", kwargs={"slug": str(self.slug)})#17a2b8;
 
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)
@@ -76,12 +99,32 @@ class Comment(models.Model):
         return 'Comment {} by {}'.format(self.body, self.name)
 
 
+class AirtimeQuerySet(models.QuerySet):
+    def search(self, query=None):
+        qs = self
+        if query is not None:
+            or_lookup = (Q(network__icontains=query) |
+                         Q(state__icontains=query)
+                        )
+            qs = qs.filter(or_lookup).distinct() # distinct() is often necessary with Q
+        return qs
+
+
+class AirtimeManager(models.Manager):
+    def get_queryset(self):
+        return AirtimeQuerySet(self.model, using=self._db)
+
+    def search(self, query=None):
+        return self.get_queryset().search(query=query)
+
+
 class Airtime(models.Model):
     network = models.CharField(max_length=100)
     pin = models.CharField(max_length=100)
     created_on = models.DateTimeField(auto_now_add=True)
     state = models.CharField(choices=STATE, max_length=23)
     used = models.BooleanField(default=False)
+    objects = AirtimeManager()
 
     class Meta:
         ordering = ['-created_on']

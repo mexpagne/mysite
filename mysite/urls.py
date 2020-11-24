@@ -27,10 +27,13 @@ sitemaps = {
 }
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('fav/<int:id>/', user_views.favourite_add, name='favourite_add'),
     path('register/', user_views.RegisterView.as_view(), name='register'),
     path('confirm-email/<str:user_id>/<str:token>/', user_views.ConfirmRegistrationView.as_view(), name='confirm_email'),
     #    path('register/', user_views.register, name='register'),
     path('profile/', user_views.profile, name='profile'),
+    path('profile/favourites/', user_views.favourite_list, name='favourite_list'),
+    path('profile/delete/', user_views.delete_user, name='delete_user'),
     path('user-profiles/<str:gender>/', user_views.UserList.as_view(), name='user_list'),
     #    path('male-user-profiles/', user_views.MaleUserList.as_view(), name='male_user_list'),
     #    path('female-user-profiles/', user_views.FemaleUserList.as_view(), name='female_user_list'),

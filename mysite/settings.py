@@ -34,7 +34,7 @@ TEMPLATE_ROOT = os.path.join(BASE_DIR, 'templates')
 INSTALLED_APPS = [
     'blog.apps.BlogConfig',
     'users.apps.UsersConfig',
- #   'chat.apps.ChatConfig',
+    #   'chat.apps.ChatConfig',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -50,8 +50,8 @@ INSTALLED_APPS = [
     'pinax.templates',
     'django.contrib.sitemaps',
     'django.contrib.sites',
-    'widget_tweaks'
- #   'storages',
+    'widget_tweaks',
+    #   'storages',
 ]
 SITE_ID = 1
 MIDDLEWARE = [
@@ -62,8 +62,18 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'users.middleware.ActiveUserMiddleware',
 ]
 
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.memcached.MemcachedCache',
+        'LOCATION': '127.0.0.1:11211',
+    }
+}
+USER_ONLINE_TIMEOUT = 300
+USER_LASTSEEN_TIMEOUT = 60 * 60 * 24 * 7
+# DJANGO_MEMCACHED_REQUIRE_STAFF = True
 ROOT_URLCONF = 'mysite.urls'
 
 TEMPLATES = [
@@ -164,18 +174,17 @@ EMAIL_HOST_PASSWORD = 'mexpagne123'
 # EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_PASSWORD')
 PASSWORD_RESET_TIMEOUT_DAYS = 2
 
-
 POSTMAN_AUTO_MODERATE_AS = True
 POSTMAN_DISALLOW_ANONYMOUS = True
 POSTMAN_ALLOW_MULTIRECIPIENTS = False
 
- #   AWS_ACCESS_KEY_ID = os.environ.get('AWS_ACCESS_KEY_ID')
-  #  AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY')
-    # AWS_STORAGE_BUCKET_NAME = os.environ.get('AWS_STORAGE_BUCKET_NAME')
-   # AWS_STORAGE_BUCKET_NAME = 'campuspal-file'
+#   AWS_ACCESS_KEY_ID = os.environ.get('AWS_ACCESS_KEY_ID')
+#  AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY')
+# AWS_STORAGE_BUCKET_NAME = os.environ.get('AWS_STORAGE_BUCKET_NAME')
+# AWS_STORAGE_BUCKET_NAME = 'campuspal-file'
 
 #    AWS_S3_FILE_OVERWRITE = False
- #   AWS_DEFAULT_ACL = None
+#   AWS_DEFAULT_ACL = None
 
-  #  DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
+#  DEFAULT_FILE_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
 # STATICFILES_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'

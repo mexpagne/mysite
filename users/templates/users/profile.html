@@ -2,10 +2,31 @@
 {% load crispy_forms_tags %}
 {% load postman_tags %}
 {% block content %}
+<style>
+      .chop {
+  display: inline-block;
+  padding: 0 25px;
+  height: 50px;
+  font-size: 16px;
+  line-height: 50px;
+  border-radius: 25px;
+  background-color: #17a2b8;
+}
+
+  .hey {
+  display: inline-block;
+  padding: 0 25px;
+  height: 50px;
+  font-size: 16px;
+  line-height: 50px;
+  border-radius: 15px;
+  background-color: #dc3545;
+}
+</style>
   <div class="container-fluid" style="border:1px solid #fd7e14;">
       <div class="wrapper">
-         <div class="card" style="width:700px">
-             <div class="card-body">
+         <div class="card">
+             <div class="container">
                  <div class="jumbotron p-2 text-black rounded bg-light">
                      <aside><img class="rounded-circle" src="{{ user.profile.avatar.url }}"></aside>
                      <div>
@@ -16,23 +37,32 @@
                               </svg>
                              </span>
                          </h4>
+                         {% if request.user.is_authenticated == True %}
+                         <h4 class="chop">Online</h4>
+                         {% else %}
+                         <h4 class="hey">Offline</h4>
+                         {% endif %}
                      </div>
                    <hr>
                    <div class="media-body">
-                       <div class="card-text">BIO: {{ user.profile.bio }}</div>
-                       <p>Age : {{ user.profile.age }}</p>
-                       <hr>
-                       <p>Gender : {{ user.profile.gender }}</p>
-                       <hr>
-                       <p>Interested In : {{ user.profile.interested_in }}</p>
-                       <hr>
-                       <p>Studying : {{ user.profile.discipline }}</p>
-                       <hr>
-                       <p>At : {{ user.profile.campus }}</p>
-                       <hr>
-                       <p>Relationship Status : {{ user.profile.status }}</p>
-                       <hr>
-                       <p>Enjoys : {{ user.profile.hobbies }}</p>
+                       <strong>
+                           <table>
+                               <tr><th>BIO:</th><td class="card text-dark">{{ user.profile.bio }}</td></tr>
+                               <hr>
+                               <tr><th>AGE:</th><td class="hey">{{ user.profile.age }}</td></tr>
+                               <hr>
+                               <tr><th>GENDER:</th><td>{{ user.profile.gender }}</td></tr>
+                               <tr><th>INTERESTED_IN:</th><td>{{ user.profile.interested_in }}</td></tr>
+                               <hr>
+                               <tr><th>STUDYING:</th><td class="card text-dark">{{ user.profile.discipline }}</td></tr>
+                               <tr><th>AT:</th><td class="card text-dark">{{ user.profile.campus }}</td></tr>
+                               <hr>
+                               <tr><th>CURRENTLY:</th><td>{{ user.profile.status }}</td></tr>
+                               <tr><th>ENJOYS:</th><td class="card text-dark">{{ user.profile.hobbies }}</td></tr>
+                               <hr>
+                               <tr><th>Birthday:</th><td class="text-muted">{{ user.date_of_birth }}</td></tr>
+                           </table>
+                       </strong>
                    </div>
                  </div>
                <div class="row mb-2">
@@ -77,6 +107,9 @@
                              </div>
                          </div>
                      </div>
+                     <div class="container">
+                        <a class="btn btn-success" href="{% url 'favourite_list' %}">View your list of Favourite Campus_pals</a>
+                     </div>
                </div>
              </div>
          </div>
@@ -95,6 +128,7 @@
                </div>
            </form>
        </div>
+      <div><a class="btn btn-danger" href="{% url 'delete_user' %}">Terminate Your account</a></div>
   </div>
 
  {% endblock content %}

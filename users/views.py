@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect, reverse
+from django.shortcuts import render, redirect, reverse, get_object_or_404, HttpResponseRedirect
 from django.contrib import messages
 from django.views import generic, View
 from .forms import RegistrationForm, UserUpdateForm, ProfileUpdateForm
@@ -13,6 +13,7 @@ from django.core.mail import EmailMessage
 from django.template.loader import get_template
 from django.conf import settings
 from django.contrib.auth.forms import AuthenticationForm
+from django.core.paginator import Paginator
 
 
 class RegisterView(View):
@@ -111,6 +112,44 @@ class UserList(LoginRequiredMixin, generic.ListView):
     paginate_by = 6
 
 
+@ login_required
+def favourite_list(request):
+    new = Profile.objects.filter(favourites=request.user)
+
+    paginator = Paginator(new, 2)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+    return render(request, 'users/favourites.html', {
+              'new': new,
+              'page_obj': page_obj})
+
+
+@ login_required
+def favourite_add(request, id):
+    profile = get_object_or_404(Profile, id=id)
+    if profile.favourites.filter(id=request.user.id).exists():
+        profile.favourites.remove(request.user)
+    else:
+        profile.favourites.add(request.user)
+    return HttpResponseRedirect(request.META['HTTP_REFERER'])
+
+
+@ login_required
+def delete_user(request):
+
+    if request.method == 'POST':
+        user = User.objects.get(username=request.user)
+        user.is_active = False
+        user.save()
+        return redirect('login')
+
+    return render(request, 'users/delete.html')
+
+
+
+
+
 """
 class FemaleUserList(LoginRequiredMixin, generic.ListView):
       queryset = Profile.objects.filter(gender=‘Female’).order_by(’-age’)
@@ -124,4 +163,33 @@ class MaleUserList(LoginRequiredMixin, generic.ListView):
       template_name = ‘users/male_user_profiles.html’
       context_object_name = ‘male_users’
       paginate_by = 6
+      
+      
+      --orange: #fd7e14;
+  --yellow: #ffc107;
+  --green: #28a745;
+  --teal: #20c997;
+  --cyan: #17a2b8;
+  --white: #fff;
+  --gray: #6c757d;
+  --gray-dark: #343a40;
+      
+                    <div class="media-body">
+                       <div class="card-text">BIO: {{ user.profile.bio }}</div>
+                       <p>Age : {{ user.profile.age }}</p><span class="text-muted">{{ user.date_of_birth }}</span>
+                       <hr>
+                       <p class="text-bold">Gender : {{ user.profile.gender }}</p>
+                       <hr>
+                       <p>Interested In : {{ user.profile.interested_in }}</p>
+                       <hr>
+                       <p>Studying : {{ user.profile.discipline }}</p>
+                       <hr>
+                       <p>At : {{ user.profile.campus }}</p>
+                       <hr>
+                       <p>Relationship Status : {{ user.profile.status }}</p>
+                       <hr>
+                       <p>Enjoys : {{ user.profile.hobbies }}</p>
+                   </div>
+                   
+                   
 """

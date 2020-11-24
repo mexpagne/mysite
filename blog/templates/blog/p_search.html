@@ -1,0 +1,41 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+<div class='row title-row my-5'>
+    <div class='col-12 py-0'>
+        <h3 class='my-0 py-0'>{{ count }} results for <b>{{ query }}</b></h3>
+    </div>
+</div>
+{% for object in object_list %}
+    <div class='row'>
+      <div class='col-12'>
+          <h3>Blog post: <a href='{{ object.get_absolute_url }}'>{{ object.title }}</a></h3>
+          <img class="img-fluid rounded img-thumbnail" src="{{ object.cover.url }}" alt="{{ object.title }}">
+          <p>{{ object.content|slice:":150" }} ...</p>
+      </div>
+      </br>
+      <hr>
+      </br>
+    </div>
+{% endfor %}
+{% if is_paginated %}
+    {% if page_obj.has_previous %}
+      <a class="btn btn-outline-info mb-4" href="?page=1{% if query %}&q={{query}}{% endif %}">First</a>
+      <a class="btn btn-outline-info mb-4" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{query}}{% endif %}">Previous</a>
+    {% endif %}
+
+    {% for num in page_obj.paginator.page_range %}
+      {% if page_obj.number == num %}
+        <a class="btn btn-info mb-4" href="?page={{ num }}{% if query %}&q={{query}}{% endif %}">{{ num }}</a>
+      {% elif num > page_obj.num|add:'-3' and num < page_obj.num|add:'3' %}
+         <a class="btn btn-outline-info mb-4" href="?page={{ num }}{% if query %}&q={{query}}{% endif %}">{{ num }}</a>
+      {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+      <a class="btn btn-outline-info mb-4" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{query}}{% endif %}">Next</a>
+      <a class="btn btn-outline-info mb-4" href="?page={{ page_obj.paginator.num_pages }}{% if query %}&q={{query}}{% endif %}">Last</a>
+    {% endif %}
+
+{% endif %}
+
+{% endblock content %}

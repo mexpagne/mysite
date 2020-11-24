@@ -1,10 +1,14 @@
 from django.views import generic, View
 from .models import Post, Airtime
-from .forms import CommentForm
+from .forms import CommentForm, PostSearchForm
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseRedirect, JsonResponse
+from django.db.models import Q
+from django.core.paginator import Paginator
+from users.models import Profile
+from itertools import chain
 from django.views.decorators.csrf import csrf_protect
 from django.urls import reverse
 
@@ -69,7 +73,60 @@ class AirtimeListView(LoginRequiredMixin, generic.ListView):
     context_object_name = 'airtime_list'
 
 
+class SearchView(generic.ListView):
+    template_name = 'blog/p_search.html'
+    paginate_by = 2
+    count = 0
+
+    def get_context_data(self, *args, object_list=None, **kwargs):
+        context = super().get_context_data(*args, **kwargs)
+        context['count'] = self.count or 0
+        context['query'] = self.request.GET.get('q')
+        return context
+
+    def get_queryset(self):
+        request = self.request
+        query = request.GET.get('q', None)
+        if query is not None:
+            post_results = Post.objects.search(query=query)
+            airtime_results = Airtime.objects.search(query=query)
+          #  profile_results = Profile.objects.search(query=query)
+
+            # combine querysets
+            queryset_chain = chain(
+                post_results,
+                airtime_results,
+               # profile_results
+
+            )
+            # combine querysets
+            qs = sorted(queryset_chain,
+                        key=lambda instance: instance.pk,
+                        reverse=True)
+            self.count = len(qs)  # since qs is actually a list
+            return qs
+        return Post.objects.none()
 """
+def search(request):
+    template = 'blog/u_search.html'
+    query = request.GET.get('q')
+    if query:
+        results = Post.objects.filter(Q(title__icontains=query) | Q(content__icontains=query))
+    else:
+        results = Post.objects.filter(status=1).order_by('-created_on')
+    paginator = Paginator(results, 3)
+    page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
+
+    context = {
+        'results': results,
+        'page_obj': page_obj,
+        'query': query,
+    }
+    return render(request, template, context)
+
+ page_number = request.GET.get('page')
+    page_obj = paginator.get_page(page_number)
 def LikeView(request):
     post = get_object_or_404(Post, id=request.POST.get('post_id'))
     is_liked = False
